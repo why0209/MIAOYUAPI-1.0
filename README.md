@@ -7,7 +7,7 @@
 >
 > 平台查询、图片和图表各有额外依赖。可以先用本地图库计数接口验证数据库，不需要登录任何平台，也不需要 Redis、Node.js、Chrome 或字体。
 
-[快速发布](#quick) · [配置清单](#settings) · [MySQL](#mysql) · [本地运行选项](#local) · [可选服务](#options) · [资源与登录](#assets) · [图表](#charts) · [启动和验收](#verify) · [排错](#errors) · [维护](#maintenance)
+[快速发布](#quick) · [配置清单](#settings) · [MySQL](#mysql) · [本地运行选项](#local) · [可选服务](#options) · [资源与登录](#assets) · [图表](#charts) · [启动和验收](#verify) · [排错](#errors) · [维护](#maintenance) · [根目录文件](#root-files)
 
 ## 已有发布包时，三步启动
 
@@ -350,6 +350,24 @@ git check-ignore -v Config.json Bili_Cookies.json Could_Headers.json bestpai.jso
 git status --short
 git diff --cached --name-only
 ```
+
+<a id="root-files"></a>
+## 11. 根目录文件速查
+
+首次部署时，先把 `Config.example.json` 复制为 `Config.json`，只在副本中填写真实连接串。下面的链接指向源码仓库，编译好的发布包只包含运行所需的文件和随附文档。
+
+| 文件 | 用途 | 什么时候需要打开 |
+| --- | --- | --- |
+| [Config.example.json](Config.example.json) | 提供主库、直播明细库、监听地址和可选平台的配置模板 | 首次部署或对照新版本补充字段 |
+| [README.md](README.md) | 介绍部署步骤、配置字段、验收和常见故障 | 安装、升级或排查启动失败 |
+| [WebApplicationAPI.sln](WebApplicationAPI.sln) | 把项目、部署指南和模板放在同一个 Visual Studio 解决方案中 | 用 Visual Studio 打开项目或选择构建平台 |
+| [WebApplicationAPI.csproj](WebApplicationAPI.csproj) | 指定目标框架、NuGet 依赖和发布时复制的资源 | 修改依赖或添加需要随程序发布的资源 |
+| [Program.cs](Program.cs) | 校验配置，初始化服务，注册控制器路由和 Swagger | 调整启动流程或接口文档 |
+| [appsettings.json](appsettings.json) | 设置默认日志级别和请求允许使用的主机名 | 排查框架日志或调整主机名限制，监听地址和端口在 `Config.json` 中设置 |
+| [appsettings.Development.json](appsettings.Development.json) | 在 Development 环境下覆盖日志级别，默认不随程序发布 | 本地调试时单独调整日志详细程度 |
+| [log4net.config](log4net.config) | 设置控制台、普通文件和滚动错误日志的输出规则 | 调整日志路径、文件大小或备份数量 |
+| [.gitignore](.gitignore) | 让 Git 忽略本地配置、登录会话、日志和构建产物 | 新增私有文件时检查忽略规则 |
+| [.gitattributes](.gitattributes) | 统一源码与文档换行符，防止 Git 转换 PNG 内容 | 跨系统协作时排查整文件换行变化 |
 
 ### 代码入口
 
