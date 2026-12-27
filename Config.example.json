@@ -1,13 +1,16 @@
 {
   "MySQL": "",
   "MySQLLivingData": "",
+
   "BindAddress": "127.0.0.1",
   "Host": "5187",
   "APIKey": "",
   "MaxListenCount": "5",
   "DownloadGifts": "false",
+
   "Redis": "",
   "ImgMemory": "",
+
   "PHPProxy": "",
   "ChartUrl": "",
   "TipsUrl": "",
@@ -18,14 +21,17 @@
   "DouyinBackupUrl": "",
   "ShortUrl": "",
   "RedBookUrl": "",
+
   "BiliAccessKey": "",
   "BiliAppKey": "",
   "BiliAppSecret": "",
   "BiliImage": "",
   "BiliCover": "",
   "BiliInteraction": "",
+
   "DouyinCursor": "",
   "DouyinInternalExt": "",
+
   "Quest": "",
   "Douyin": ""
 }
