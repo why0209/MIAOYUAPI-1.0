@@ -1,3 +1,4 @@
+# C#、Markdown 和 JavaScript 使用 LF 换行，PNG 图片按原始字节保存。
 * text=auto
 *.png binary
 *.cs text eol=lf
