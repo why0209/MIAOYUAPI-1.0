@@ -42,12 +42,24 @@
   </PropertyGroup>
   
   <ItemGroup>
+    <!-- Web SDK 默认收集 JSON 和配置文件。发布时只带已确认的模板、日志设置和分词资源。 -->
     <Content Remove="log4net.config" />
-    <Content Remove="*.local.json;Config.json;*Cookies*.json;*Headers*.json;meyu.json;bestpai.json;appsettings.*.local.json;ECharts\**;Chrome\**;Resources\**;Backups\**;Cypic\**;Vtbspic\**;Gifts\**;artifacts\**;publish\**" />
-    <Content Update="appsettings.*.json" CopyToPublishDirectory="Never" />
-    <Content Update="Config.example.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Remove="*.local.json;Config.json;Config.*.json;**\secrets.json;**\secrets.*.json;*Cookies*.json;*Headers*.json;meyu.json;bestpai.json;appsettings.*.local.json;ECharts\**;Chrome\**;Resources\**;Backups\**;Cypic\**;Vtbspic\**;Gifts\**;artifacts\**;publish\**" />
+    <Content Update="**\*.json;**\*.config" CopyToPublishDirectory="Never" />
+    <Content Update="appsettings.json" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Config.example.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Update="Pictures\bili\*.png;Pictures\menu\**\*.png" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="Resources\**\*" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+    <Content Include="Resources\char_state_tab.json;
+                      Resources\cn_synonym.txt;
+                      Resources\dict.txt;
+                      Resources\idf.txt;
+                      Resources\pos_prob_emit.json;
+                      Resources\pos_prob_start.json;
+                      Resources\pos_prob_trans.json;
+                      Resources\prob_emit.json;
+                      Resources\prob_trans.json;
+                      Resources\stopwords.txt"
+             CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
   </ItemGroup>
 
   <ItemGroup>
