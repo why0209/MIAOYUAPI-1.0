@@ -1,5 +1,9 @@
 # MIAOYUAPI 1.0
 
+**[下载 1.0 部署包（Windows x64，ZIP，87.8 MiB）](https://github.com/why0209/MIAOYUAPI-1.0/releases/download/1.0/MIAOYUAPI-1.0-win-x64.zip)** · [版本说明与 SHA-256 校验值](https://github.com/why0209/MIAOYUAPI-1.0/releases/tag/1.0)
+
+解压后按下方“三步启动”配置 MySQL，无需自行编译。
+
 基于 ASP.NET Core 8 的直播数据与多平台查询服务。主程序提供 B 站查询、直播统计、图片输出、菜单及部分第三方接口。如需生成统计图，请另行接入兼容的图表服务。
 
 > [!IMPORTANT]
