@@ -361,8 +361,13 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
-# Private runtime data and local tools
+# 仅提交示例配置，私有配置、备份和平台会话保留在本机。
 Config.json
+Config.*.json
+Config.json.*
+!/Config.example.json
+secrets.json
+secrets.*.json
 *Cookies*.json
 *Headers*.json
 appsettings.*.json
@@ -400,6 +405,7 @@ Properties/PublishProfiles/
 !/Log/
 /Log/*
 !/Log/LogHelper.cs
+!/Log/README.md
 node_modules/
 /artifacts/
 /publish/
