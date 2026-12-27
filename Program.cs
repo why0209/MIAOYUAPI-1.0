@@ -4,14 +4,14 @@ using System.Reflection;
 namespace WebApplicationAPI
 {
     /// <summary>
-    /// 入口
+    /// API 启动入口，负责加载配置、注册控制器和生成 Swagger 文档。
     /// </summary>
     public class Program
     {
         /// <summary>
-        /// 主函数
+        /// 先校验本地配置。仅在正常启动时初始化数据库和后台任务。
         /// </summary>
-        /// <param name="args"></param>
+        /// <param name="args">传入 <c>--check-config</c> 可离线检查配置并退出。</param>
         public static void Main(string[] args)
         {
             if (!Deployment.TryLoad())
